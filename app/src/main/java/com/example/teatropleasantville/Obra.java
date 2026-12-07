@@ -21,4 +21,4 @@ public class Obra {
     public String getAutor() { return autor; }
     public String getTipo() { return tipo; }
     public int getNumero_actos() { return numero_actos; }
-}//class obra 
+}//class obra
