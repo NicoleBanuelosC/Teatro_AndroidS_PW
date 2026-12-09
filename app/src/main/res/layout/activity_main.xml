@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:background="#FDFBF7">
 
     <!-- Header -->
@@ -25,21 +24,19 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="ABCC de Obras (Conectado a BD Remota)"
+            android:text="ABCC de Obras"
             android:textColor="#D4AF37"
             android:textSize="13sp"
             android:layout_marginTop="4dp" />
     </LinearLayout>
 
-    <!-- Botones de navegación -->
+    <!-- Barra de navegación -->
     <LinearLayout
-        android:id="@+id/botonesNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="8dp"
-        android:background="#F5F0E8"
-        android:layout_marginTop="80dp">
+        android:background="#F5F0E8">
 
         <Button
             android:id="@+id/btn_obras"
@@ -47,6 +44,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="🔄 Refrescar"
+            android:backgroundTint="#722F37"
+            android:layout_margin="4dp" />
+
+        <Button
+            android:id="@+id/fabAgregar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="➕"
             android:backgroundTint="#722F37"
             android:layout_margin="4dp" />
 
@@ -58,7 +63,7 @@
             android:textSize="14sp"
             android:textColor="#722F37"
             android:layout_gravity="center_vertical"
-            android:layout_marginEnd="8dp" />
+            android:layout_marginStart="8dp" />
     </LinearLayout>
 
     <!-- Loading -->
@@ -67,28 +72,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="150dp"
-        android:visibility="visible" />
+        android:layout_marginTop="50dp" />
 
-    <!-- RecyclerView (Lazy List) -->
+    <!-- RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="8dp"
-        android:clipToPadding="false"
-        android:layout_marginTop="140dp"
         android:visibility="gone" />
 
-    <!-- BOTÓN FLOTANTE PARA ALTA -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAgregar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="20dp"
-        android:src="@android:drawable/ic_input_add"
-        app:backgroundTint="#722F37"
-        app:tint="#FFFFFF" />
-
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>
