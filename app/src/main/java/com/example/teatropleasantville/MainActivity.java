@@ -34,8 +34,8 @@ public class MainActivity extends AppCompatActivity {
     private RequestQueue requestQueue;
     private Button fabAgregar;
 
-    // URL DEL EMULADOR (10.0.2.2 apunta a tu laptop)
-    private static final String URL_BASE = "http://10.0.2.2/teatro-web/api/obras.php";
+    // url para que apunte a la pagina como tal
+    private static final String URL_BASE = "http://teatro-pleasantville.atwebpages.com/api/obras.php";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
