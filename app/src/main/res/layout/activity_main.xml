@@ -28,6 +28,28 @@
             android:textColor="#D4AF37"
             android:textSize="13sp"
             android:layout_marginTop="4dp" />
+
+        <!-- saludo al usuario -->
+        <TextView
+            android:id="@+id/txtSaludo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hola, Usuario"
+            android:textColor="#D4AF37"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp" />
+
+        <!-- 🚪 Botón cerrar sesión -->
+        <Button
+            android:id="@+id/btnCerrarSesion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🚪 Cerrar sesión"
+            android:textSize="12sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#8a7f78"
+            android:layout_marginTop="8dp" />
+
     </LinearLayout>
 
     <!-- Barra de navegación -->
