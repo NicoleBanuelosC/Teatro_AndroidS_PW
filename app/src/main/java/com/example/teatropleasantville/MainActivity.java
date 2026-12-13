@@ -36,7 +36,6 @@ public class MainActivity extends AppCompatActivity {
 
     // url para que apunte a la pagina como tal
     private static final String URL_BASE = "http://teatro-pleasantville.atwebpages.com/api/obras.php";
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
