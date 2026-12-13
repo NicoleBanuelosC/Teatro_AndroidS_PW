@@ -41,14 +41,14 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // es para la verificacion de sesión: si no hay token, regresa al login
+        // verificacion de sesión: si no hay token, regresa al login
         SharedPreferences sp = getSharedPreferences("teatro", MODE_PRIVATE);
         String token = sp.getString("token", null);
         if (token == null) {
             startActivity(new Intent(this, LoginActivity.class));
             finish();
             return;
-        }//if
+        }//If
 
         setContentView(R.layout.activity_main);
 
@@ -57,6 +57,26 @@ public class MainActivity extends AppCompatActivity {
         txtContador = findViewById(R.id.txtContador);
         fabAgregar = findViewById(R.id.fabAgregar);
         Button btnObras = findViewById(R.id.btn_obras);
+
+        // saludo con el nombre de usuario que se logeo
+        TextView txtSaludo = findViewById(R.id.txtSaludo);
+        String nombreUsuario = sp.getString("nombre", "Usuario");
+        txtSaludo.setText("Hola, " + nombreUsuario + " 👋");
+
+        // cerrar sesión
+        Button btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
+        btnCerrarSesion.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Cerrar sesión")
+                    .setMessage("¿Seguro que quieres cerrar sesión?")
+                    .setPositiveButton("Sí", (dialog, which) -> {
+                        sp.edit().clear().apply();
+                        startActivity(new Intent(this, LoginActivity.class));
+                        finish();
+                    })
+                    .setNegativeButton("Cancelar", null)
+                    .show();
+        });
 
         // Configurar lazy list
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -103,7 +123,7 @@ public class MainActivity extends AppCompatActivity {
                                         obj.getString("tipo"),
                                         obj.getInt("numero_actos")
                                 ));
-                            }//for
+                            }//ifr
                             adapter.notifyDataSetChanged();
                             txtContador.setText(listaObras.size() + " obras");
                             progressBar.setVisibility(View.GONE);
@@ -117,10 +137,10 @@ public class MainActivity extends AppCompatActivity {
                 error -> {
                     Toast.makeText(this, "❌ Error de conexión", Toast.LENGTH_LONG).show();
                     progressBar.setVisibility(View.GONE);
-                }//Error
+                }//Erro
         );
         requestQueue.add(request);
-    }//CargarObras
+    }//cargarObras
 
     // ============================================
     // ALTA (Create) - POST
@@ -151,7 +171,7 @@ public class MainActivity extends AppCompatActivity {
                 })
                 .setNegativeButton("Cancelar", null)
                 .show();
-    }//mostrarDialogoAltas
+    }//mostrarDialogoalta
 
     private void enviarAlta(String titulo, String autor, String tipo, int actos) {
         try {
@@ -171,7 +191,7 @@ public class MainActivity extends AppCompatActivity {
                             } else {
                                 Toast.makeText(this, "❌ " + response.getString("msg"), Toast.LENGTH_LONG).show();
                                 cargarObras();
-                            }//Elkse
+                            }//Else
                         } catch (Exception e) {
                             Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                             cargarObras();
@@ -180,18 +200,18 @@ public class MainActivity extends AppCompatActivity {
                     error -> {
                         Toast.makeText(this, "❌ Error al guardar: " + error.getMessage(), Toast.LENGTH_LONG).show();
                         cargarObras();
-                    }//Erpr
+                    }//Error
             ) {
                 @Override
                 public String getBodyContentType() {
                     return "application/json; charset=utf-8";
-                }//getBody
+                }//bodyconten
             };
             requestQueue.add(request);
         } catch (Exception e) {
             Toast.makeText(this, "Error JSON: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }//Catch
-    }//enviarAlta
+    }//EnviarALta
 
     // ============================================
     // OPCIONES (Cambio / Baja)
@@ -206,10 +226,10 @@ public class MainActivity extends AppCompatActivity {
                         mostrarDialogoEdicion(obra);
                     } else {
                         confirmarBaja(obra);
-                    }//Elkse
+                    }//Else
                 })
                 .show();
-    }//menuopciones
+    }//menuOpciones
 
     // ============================================
     // CAMBIO (Update) - PUT
@@ -247,7 +267,7 @@ public class MainActivity extends AppCompatActivity {
                 })
                 .setNegativeButton("Cancelar", null)
                 .show();
-    }//mostrarDialogoEdicion
+    }//dialogo edicion
 
     private void enviarEdicion(int id, String titulo, String autor, String tipo, int actos) {
         android.util.Log.d("TEATRO_EDIT", "Enviando edición: id=" + id + ", titulo=" + titulo);
@@ -295,7 +315,7 @@ public class MainActivity extends AppCompatActivity {
                             }//if
                         } else if (error.getMessage() != null) {
                             msg += ": " + error.getMessage();
-                        }//Else
+                        }//else if
                         android.util.Log.e("TEATRO_EDIT", "Error: " + msg);
                         Toast.makeText(this, "❌ " + msg, Toast.LENGTH_LONG).show();
                         cargarObras();
@@ -304,20 +324,20 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public String getBodyContentType() {
                     return "application/json; charset=utf-8";
-                }//vidy
+                }//getBofy
 
                 @Override
                 public byte[] getBody() {
                     return body.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
-                }//bify
+                }//getBody
             };
 
             requestQueue.add(stringRequest);
         } catch (Exception e) {
             android.util.Log.e("TEATRO_EDIT", "Error creando JSON: " + e.getMessage());
             Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-        }//Catch
-    }//EnviarEdicion
+        }//catch
+    }//enviarEdicion
 
     // ============================================
     // BAJA (Delete) - DELETE
@@ -348,7 +368,7 @@ public class MainActivity extends AppCompatActivity {
                                 cargarObras();
                             } else {
                                 Toast.makeText(this, "❌ " + response.getString("msg"), Toast.LENGTH_LONG).show();
-                            }//Else
+                            }//else
                         } catch (Exception e) {
                             Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                         }//Catch
@@ -356,16 +376,16 @@ public class MainActivity extends AppCompatActivity {
                     error -> {
                         Toast.makeText(this, "❌ Error: " + error.getMessage(), Toast.LENGTH_LONG).show();
                         cargarObras();
-                    }//error
+                    }//Eror
             ) {
                 @Override
                 public String getBodyContentType() {
                     return "application/json; charset=utf-8";
-                }//getBodyCOnnten
+                }//get
             };
             requestQueue.add(request);
         } catch (Exception e) {
             Toast.makeText(this, "Error JSON: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }//Catch
-    }//EnviarBaja
-}//MainActivity
+    }//enviarBaja
+}//Main
